@@ -4,19 +4,26 @@ import { Reveal } from "./Reveal";
 
 export function About() {
   return (
-    <section id="about" className="section bg-[var(--bg-elevated)]">
+    <section id="about" className="section">
       <div className="container grid items-start gap-10 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-16 xl:grid-cols-[380px_minmax(0,1fr)]">
         <Reveal className="w-full">
-          <div className="relative mx-auto w-full max-w-[380px] overflow-hidden rounded-[10px] bg-black lg:mx-0 lg:max-w-none">
-            <div className="relative aspect-[4/5] w-full">
+          <div className="portrait-stage mx-auto w-full max-w-[380px] lg:mx-0 lg:max-w-none">
+            <div className="portrait-card">
               <Image
                 src="/images/sai-portrait.jpg"
                 alt={`${profile.name} — professional portrait`}
                 fill
                 sizes="(max-width: 1024px) 380px, 380px"
-                className="object-cover object-[50%_12%]"
+                className="portrait-photo"
+                style={{
+                  objectFit: "cover",
+                  objectPosition: "42% 18%",
+                  transform: "scale(1.12)",
+                  filter: "brightness(1.14) contrast(1.06)",
+                }}
               />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(0,0,0,0.7)_100%)]" />
+              <div className="portrait-caption-fade" aria-hidden="true" />
+              <div className="portrait-sheen" aria-hidden="true" />
               <div className="absolute inset-x-0 bottom-0 p-5">
                 <p className="font-[family-name:var(--font-display)] text-xl tracking-[-0.03em] text-white">
                   {profile.formalName}

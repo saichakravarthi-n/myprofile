@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal";
 
 export function Skills() {
   return (
-    <section id="skills" className="section bg-[var(--bg-elevated)]">
+    <section id="skills" className="section">
       <div className="container">
         <Reveal>
           <div className="section-head">
@@ -19,7 +19,7 @@ export function Skills() {
               className="h-full"
               delay={((index % 3) + 1) as 1 | 2 | 3}
             >
-              <div className="flex h-full flex-col rounded-[10px] border border-[var(--line)] bg-[var(--bg)] p-5 sm:p-6 md:p-7">
+              <div className="glass-card depth-card flex h-full flex-col p-5 sm:p-6 md:p-7">
                 <h3 className="font-[family-name:var(--font-display)] text-xl leading-tight tracking-[-0.02em]">
                   {group.category}
                 </h3>

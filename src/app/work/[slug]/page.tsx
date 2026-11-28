@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: PageProps) {
       <div
         className="relative mx-auto aspect-[21/9] w-full max-w-[1400px] overflow-hidden"
         style={{
-          background: `linear-gradient(135deg, ${project.accent} 0%, #12171c 55%, #eef2f5 100%)`,
+          background: `linear-gradient(135deg, ${project.accent} 0%, #12151d 62%, #07080d 100%)`,
         }}
         aria-hidden="true"
       >

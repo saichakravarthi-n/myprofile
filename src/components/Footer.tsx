@@ -3,7 +3,7 @@ import { profile } from "@/data/profile";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--line)] py-8">
+    <footer className="border-t border-[var(--line)] px-0 pb-28 pt-8">
       <div className="container flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
         <p className="text-sm tracking-[-0.01em] text-[var(--muted)]">
           © 2026 {profile.name}

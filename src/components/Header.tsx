@@ -30,16 +30,8 @@ export function Header() {
     };
   }, [open]);
 
-  const onDark = !scrolled && !open;
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background,border-color,backdrop-filter,color] duration-300 ${
-        scrolled || open
-          ? "border-b border-[var(--line)] bg-[rgba(244,246,248,0.9)] text-[var(--ink)] backdrop-blur-md"
-          : "border-b border-transparent bg-gradient-to-b from-black/55 to-transparent text-white"
-      }`}
-    >
+    <header className={`site-header fixed inset-x-0 top-0 z-50 ${scrolled || open ? "is-solid" : ""}`}>
       <div className="container flex h-[4.25rem] items-center justify-between">
         <Link
           href="/"
@@ -49,9 +41,7 @@ export function Header() {
           <span className="inline-flex items-baseline gap-0">
             {profile.firstName}
             <span
-              className={`ml-[1px] inline-block h-[0.28em] w-[0.28em] translate-y-[-0.05em] rounded-[1px] ${
-                onDark ? "bg-[var(--accent)]" : "bg-[var(--accent-deep)]"
-              }`}
+              className="ml-[1px] inline-block h-[0.28em] w-[0.28em] translate-y-[-0.05em] rounded-[1px] bg-[var(--accent)]"
               aria-hidden="true"
             />
           </span>
@@ -62,30 +52,19 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm font-semibold transition-opacity hover:opacity-100 ${
-                onDark ? "opacity-75" : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
-              }`}
+              className="text-sm font-semibold text-[var(--ink-soft)] transition-colors hover:text-[var(--ink)]"
             >
               {link.label}
             </Link>
           ))}
-          <ShareProfile
-            variant={onDark ? "ghost-dark" : "light"}
-            label="Share profile"
-          />
-          <Link
-            href="/#contact"
-            className={`btn !min-h-10 !px-4 !text-sm ${onDark ? "btn-on-dark" : "btn-primary"}`}
-          >
+          <ShareProfile variant="ghost-dark" label="Share profile" />
+          <Link href="/#contact" className="btn btn-primary !min-h-10 !px-4 !text-sm">
             Hire me
           </Link>
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
-          <ShareProfile
-            variant={onDark ? "ghost-dark" : "light"}
-            label="Share"
-          />
+          <ShareProfile variant="ghost-dark" label="Share" />
           <button
             type="button"
             className="relative h-10 w-10"
@@ -95,17 +74,17 @@ export function Header() {
           >
           <span
             className={`absolute left-2 right-2 h-px transition-transform duration-300 ${
-              open ? "top-1/2 rotate-45 bg-[var(--ink)]" : `top-[14px] ${onDark ? "bg-[#f4fff8]" : "bg-[var(--ink)]"}`
+              open ? "top-1/2 rotate-45 bg-[var(--ink)]" : "top-[14px] bg-[var(--ink)]"
             }`}
           />
           <span
             className={`absolute left-2 right-2 top-1/2 h-px transition-opacity duration-300 ${
               open ? "opacity-0" : "opacity-100"
-            } ${onDark ? "bg-[#f4fff8]" : "bg-[var(--ink)]"}`}
+            } bg-[var(--ink)]`}
           />
           <span
             className={`absolute left-2 right-2 h-px transition-transform duration-300 ${
-              open ? "top-1/2 -rotate-45 bg-[var(--ink)]" : `top-[26px] ${onDark ? "bg-[#f4fff8]" : "bg-[var(--ink)]"}`
+              open ? "top-1/2 -rotate-45 bg-[var(--ink)]" : "top-[26px] bg-[var(--ink)]"
             }`}
           />
           </button>

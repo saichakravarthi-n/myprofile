@@ -22,7 +22,7 @@ export function Work() {
             <Reveal key={project.slug} delay={((index % 3) + 1) as 1 | 2 | 3}>
               <Link
                 href={`/work/${project.slug}`}
-                className="group grid overflow-hidden rounded-[10px] border border-[var(--line)] bg-[var(--bg-elevated)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[rgba(15,159,110,0.35)] hover:shadow-[0_22px_50px_rgba(13,17,22,0.12)] md:grid-cols-[220px_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)]"
+                className="glass-card depth-card group grid overflow-hidden md:grid-cols-[220px_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)]"
               >
                 <div
                   className="relative min-h-[148px] overflow-hidden md:min-h-[100%] md:self-stretch"
@@ -55,8 +55,8 @@ export function Work() {
                         <li key={tech}>{tech}</li>
                       ))}
                     </ul>
-                    <span className="shrink-0 text-sm font-bold text-[var(--accent-deep)] transition-colors group-hover:text-[var(--accent)]">
-                      Case study →
+                    <span className="shrink-0 text-sm font-bold text-[var(--accent)]">
+                      Case study
                     </span>
                   </div>
                 </div>
